@@ -8,9 +8,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setLoading(false);
+      router.replace(user ? "/(tabs)/chatList" : "/(auth)/signIn");
 
-      router.replace(user ? "(tabs)/chatList" : "(auth)/signIn");
+      setLoading(false);
     });
 
     return unsubscribe;
@@ -19,13 +19,11 @@ export default function RootLayout() {
   if (loading) return null;
 
   return (
-    
-      <Stack>
-  <Stack.Screen name="(auth)/signIn" />
-  <Stack.Screen name="(auth)/signUp" />
-  <Stack.Screen name="(tabs)/chatList" />
-  <Stack.Screen name="(auth)/chat/[chatId]" />
-</Stack>
-    
+    <Stack>
+      <Stack.Screen name="(auth)/signIn" />
+      <Stack.Screen name="(auth)/signUp" />
+      <Stack.Screen name="(tabs)/chatList" />
+      <Stack.Screen name="(auth)/chat/[chatId]" />
+    </Stack>
   );
 }

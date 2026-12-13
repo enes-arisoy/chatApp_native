@@ -29,23 +29,32 @@ const ChatList = () => {
   const [userEmail, setUserEmail] = useState("");
   const [chats, setChats] = useState([]);
 
-  const createNewChat = async () => {
-    if (!auth.currentUser || !userEmail.trim()) return;
+  
+const createNewChat = async () => {
+  const currentUserEmail = auth.currentUser?.email?.trim();
+  const targetEmail = userEmail.trim();
 
-    try {
-      const docRef = await addDoc(collection(db, "chats"), {
-        users: [auth.currentUser.email, userEmail.trim()],
-        createdAt: Date.now(),
-      });
+  if (!currentUserEmail || !targetEmail) {
+    console.log("Kullanıcı girişi veya e-posta eksik.");
+    return;
+  }
 
-      setUserEmail("");
+  try {
+    const docRef = await addDoc(collection(db, "chats"), {
+      users: [currentUserEmail, targetEmail],
+      createdAt: Date.now(),
+    });
 
-      setIsVisible(false);
-      router.push(`/(auth)/chat/${docRef.id}`);
-    } catch (error) {
-      console.error("Error creating new chat:", error);
-    }
-  };
+    setUserEmail("");
+    setIsVisible(false);
+
+    router.push(`/(auth)/chat/${docRef.id}`);
+
+  } catch (error) {
+    console.error("Error creating new chat:", error);
+  }
+};
+
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {

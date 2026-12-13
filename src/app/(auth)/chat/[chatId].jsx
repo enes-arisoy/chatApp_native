@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { GiftedChat } from "react-native-gifted-chat";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, db } from "../../../components/firebase";
 import { doc, onSnapshot, updateDoc, arrayUnion, setDoc } from "firebase/firestore";
@@ -78,14 +79,16 @@ const Chat = () => {
 );
 
   return (
-    <GiftedChat
-      messages={messages}
-      onSend={onSend}
-      user={{
-        _id: uid,
-        name: name,
-      }}
-    />
+    <SafeAreaView edges={["bottom"]} style={{ flex: 1, backgroundColor: "#fff" }}>
+      <GiftedChat
+        messages={messages}
+        onSend={onSend}
+        user={{
+          _id: uid,
+          name: name,
+        }}
+      />
+    </SafeAreaView>
   );
 };
 
